@@ -20,6 +20,7 @@ if ($search !== '') {
 <body>
     <h1>Catalog</h1>
     <a href="../index.php">Home</a>
+     <a href="create.php">Add a book</a>
 
     <form method="get" action="list.php">
         <input type="text" name="search" value="<?= htmlspecialchars($search) ?>" placeholder="Title or author">
