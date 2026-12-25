@@ -52,3 +52,21 @@ function isbnExists($pdo, $isbn)
     $stmt->execute(['isbn' => $isbn]);
     return $stmt->fetch();
 }
+
+function getBookById($pdo, $bookId)
+{
+    $sql = "SELECT BookID, Title, Author, ISBN, YearOfPublication, NumberOfCopies
+            FROM Book
+            WHERE BookID = :bookId";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute(['bookId' => $bookId]);
+    return $stmt->fetch();
+}
+
+function getBookCategoryIds($pdo, $bookId)
+{
+    $sql = "SELECT CategoryID FROM BookCategory WHERE BookID = :bookId";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute(['bookId' => $bookId]);
+    return $stmt->fetchAll(PDO::FETCH_COLUMN);
+}
