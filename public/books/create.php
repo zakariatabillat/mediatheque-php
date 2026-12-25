@@ -17,6 +17,12 @@ $error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($title === '' || $author === '' || $isbn === '' || $copies === '') {
         $error = 'Title, author, ISBN and copies are required.';
+    } elseif (strlen($isbn) !== 13 || !ctype_digit($isbn)) {
+        $error = 'ISBN must be 13 digits.';
+    } elseif ($year !== '' && filter_var($year, FILTER_VALIDATE_INT) === false) {
+        $error = 'Year must be a whole number.';
+    } elseif (filter_var($copies, FILTER_VALIDATE_INT) === false || $copies < 1) {
+        $error = 'Copies must be a whole number, 1 or more.';
     }
 }
 ?>
