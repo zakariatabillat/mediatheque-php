@@ -2,8 +2,23 @@
 require_once __DIR__ . '/../../includes/auth.php';
 require_once __DIR__ . '/../../config/database.php';
 require_once __DIR__ . '/../../models/categories.php';
+require_once __DIR__ . '/../../models/books.php';
 
 $categories = getAllCategories($pdo);
+
+$title = trim($_POST['title'] ?? '');
+$author = trim($_POST['author'] ?? '');
+$isbn = trim($_POST['isbn'] ?? '');
+$year = trim($_POST['year'] ?? '');
+$copies = trim($_POST['copies'] ?? '1');
+$selected = $_POST['categories'] ?? [];
+$error = '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if ($title === '' || $author === '' || $isbn === '' || $copies === '') {
+        $error = 'Title, author, ISBN and copies are required.';
+    }
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -14,6 +29,10 @@ $categories = getAllCategories($pdo);
 <body>
     <h1>Add a book</h1>
     <a href="list.php">Back to catalog</a>
+
+    <?php if ($error !== ''): ?>
+        <p style="color: red"><?= htmlspecialchars($error) ?></p>
+    <?php endif; ?>
 
     <form method="post" action="create.php">
         <p>
