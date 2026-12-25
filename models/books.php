@@ -44,3 +44,11 @@ function addBookCategory($pdo, $bookId, $categoryId)
     $stmt = $pdo->prepare($sql);
     $stmt->execute(['bookId' => $bookId, 'categoryId' => $categoryId]);
 }
+
+function isbnExists($pdo, $isbn)
+{
+    $sql = "SELECT BookID FROM Book WHERE ISBN = :isbn";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute(['isbn' => $isbn]);
+    return $stmt->fetch();
+}
