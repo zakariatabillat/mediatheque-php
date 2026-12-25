@@ -70,3 +70,25 @@ function getBookCategoryIds($pdo, $bookId)
     $stmt->execute(['bookId' => $bookId]);
     return $stmt->fetchAll(PDO::FETCH_COLUMN);
 }
+function updateBook($pdo, $bookId, $title, $author, $isbn, $year, $copies)
+{
+    $sql = "UPDATE Book
+            SET Title = :title, Author = :author, ISBN = :isbn,
+                YearOfPublication = :year, NumberOfCopies = :copies
+            WHERE BookID = :bookId";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute([
+        'title' => $title,
+        'author' => $author,
+        'isbn' => $isbn,
+        'year' => $year,
+        'copies' => $copies,
+        'bookId' => $bookId
+    ]);
+}
+function deleteBookCategories($pdo, $bookId)
+{
+    $sql = "DELETE FROM BookCategory WHERE BookID = :bookId";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute(['bookId' => $bookId]);
+}

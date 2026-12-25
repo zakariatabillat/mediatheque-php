@@ -21,6 +21,41 @@ $year = $book['YearOfPublication'] ?? '';
 $copies = $book['NumberOfCopies'];
 $selected = getBookCategoryIds($pdo, $bookId);
 $error = '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $title = trim($_POST['title'] ?? '');
+    $author = trim($_POST['author'] ?? '');
+    $isbn = trim($_POST['isbn'] ?? '');
+    $year = trim($_POST['year'] ?? '');
+    $copies = trim($_POST['copies'] ?? '');
+    $selected = $_POST['categories'] ?? [];
+
+    if ($title === '' || $author === '' || $isbn === '' || $copies === '') {
+        $error = 'Title, author, ISBN and copies are required.';
+    } elseif (strlen($isbn) !== 13 || !ctype_digit($isbn)) {
+        $error = 'ISBN must be 13 digits.';
+    } elseif ($year !== '' && filter_var($year, FILTER_VALIDATE_INT) === false) {
+        $error = 'Year must be a whole number.';
+    } elseif (filter_var($copies, FILTER_VALIDATE_INT) === false || $copies < 1) {
+        $error = 'Copies must be a whole number, 1 or more.';
+    } elseif ($isbn !== $book['ISBN'] && isbnExists($pdo, $isbn)) {
+        $error = 'This ISBN is already in the catalog.';
+    } else {
+        if ($year === '') {
+            $year = null;
+        }
+
+        updateBook($pdo, $bookId, $title, $author, $isbn, $year, $copies);
+        deleteBookCategories($pdo, $bookId);
+
+        foreach ($selected as $categoryId) {
+            addBookCategory($pdo, $bookId, $categoryId);
+        }
+
+        header('Location: list.php?updated=1');
+        exit;
+    }
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
