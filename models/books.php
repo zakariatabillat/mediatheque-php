@@ -21,3 +21,26 @@ function searchBooks($pdo, $search)
     ]);
     return $stmt->fetchAll();
 }
+
+function addBook($pdo, $title, $author, $isbn, $year, $copies)
+{
+    $sql = "INSERT INTO Book (Title, Author, ISBN, YearOfPublication, NumberOfCopies)
+            VALUES (:title, :author, :isbn, :year, :copies)";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute([
+        'title' => $title,
+        'author' => $author,
+        'isbn' => $isbn,
+        'year' => $year,
+        'copies' => $copies
+    ]);
+    return $pdo->lastInsertId();
+}
+
+function addBookCategory($pdo, $bookId, $categoryId)
+{
+    $sql = "INSERT INTO BookCategory (BookID, CategoryID)
+            VALUES (:bookId, :categoryId)";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute(['bookId' => $bookId, 'categoryId' => $categoryId]);
+}
