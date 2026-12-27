@@ -92,3 +92,18 @@ function deleteBookCategories($pdo, $bookId)
     $stmt = $pdo->prepare($sql);
     $stmt->execute(['bookId' => $bookId]);
 }
+
+function bookHasLoans($pdo, $bookId)
+{
+    $sql = "SELECT LoanID FROM Loan WHERE BookID = :bookId";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute(['bookId' => $bookId]);
+    return $stmt->fetch();
+}
+
+function deleteBook($pdo, $bookId)
+{
+    $sql = "DELETE FROM Book WHERE BookID = :bookId";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute(['bookId' => $bookId]);
+}
