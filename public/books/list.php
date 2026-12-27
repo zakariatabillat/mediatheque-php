@@ -22,9 +22,12 @@ if ($search !== '') {
     <a href="../index.php">Home</a>
     <a href="create.php">Add a book</a>
 
-    <!-- NEW 1: green message -->
     <?php if (isset($_GET['updated'])): ?>
         <p style="color: green">Book updated.</p>
+    <?php endif; ?>
+
+    <?php if (isset($_GET['deleted'])): ?>
+        <p style="color: green">Book deleted.</p>
     <?php endif; ?>
 
     <form method="get" action="list.php">
@@ -43,7 +46,6 @@ if ($search !== '') {
                 <th>ISBN</th>
                 <th>Year</th>
                 <th>Copies</th>
-                <!-- NEW 2: column title -->
                 <th>Actions</th>
             </tr>
             <?php foreach ($books as $book): ?>
@@ -53,8 +55,10 @@ if ($search !== '') {
                     <td><?= htmlspecialchars($book['ISBN']) ?></td>
                     <td><?= htmlspecialchars($book['YearOfPublication'] ?? '') ?></td>
                     <td><?= htmlspecialchars($book['NumberOfCopies']) ?></td>
-                    <!-- NEW 3: Edit link -->
-                    <td><a href="edit.php?id=<?= htmlspecialchars($book['BookID']) ?>">Edit</a></td>
+                    <td>
+                        <a href="edit.php?id=<?= htmlspecialchars($book['BookID']) ?>">Edit</a>
+                        <a href="delete.php?id=<?= htmlspecialchars($book['BookID']) ?>">Delete</a>
+                    </td>
                 </tr>
             <?php endforeach; ?>
         </table>
