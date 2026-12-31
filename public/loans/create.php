@@ -31,22 +31,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 }
+
+$title = 'New loan';
+$page = 'loans';
+require __DIR__ . '/../../includes/header.php';
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>New loan - Media Library</title>
-</head>
-<body>
-    <h1>New loan</h1>
-    <a href="list.php">Back to loans</a>
+
+<main class="page">
+    <div class="head">
+        <h1>New loan</h1>
+        <a href="list.php">Back to loans</a>
+    </div>
 
     <?php if ($error !== ''): ?>
-        <p style="color: red"><?= htmlspecialchars($error) ?></p>
+        <p class="error"><?= htmlspecialchars($error) ?></p>
     <?php endif; ?>
 
-    <form method="post" action="create.php">
+    <form class="form" method="post" action="create.php">
         <p>
             <label for="member">Member</label>
             <select id="member" name="member" required>
@@ -75,5 +76,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <button type="submit">Save loan</button>
         </p>
     </form>
-</body>
-</html>
+</main>
+
+<?php require __DIR__ . '/../../includes/footer.php'; ?>
