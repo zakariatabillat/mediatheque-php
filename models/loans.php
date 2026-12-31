@@ -34,3 +34,12 @@ function addLoan($pdo, $bookId, $memberId, $librarianId)
         'librarianId' => $librarianId
     ]);
 }
+
+function returnLoan($pdo, $loanId)
+{
+    $sql = "UPDATE Loan
+            SET ActualReturnDate = CAST(GETDATE() AS DATE)
+            WHERE LoanID = :loanId AND ActualReturnDate IS NULL";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute(['loanId' => $loanId]);
+}

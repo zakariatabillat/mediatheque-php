@@ -16,6 +16,14 @@ $loans = getActiveLoans($pdo);
     <a href="../index.php">Home</a>
     <a href="create.php">New loan</a>
 
+    <?php if (isset($_GET['added'])): ?>
+        <p style="color: green">Loan saved.</p>
+    <?php endif; ?>
+
+    <?php if (isset($_GET['returned'])): ?>
+        <p style="color: green">Book returned.</p>
+    <?php endif; ?>
+
     <?php if (count($loans) === 0): ?>
         <p>No active loans.</p>
     <?php else: ?>
@@ -25,6 +33,7 @@ $loans = getActiveLoans($pdo);
                 <th>Member</th>
                 <th>Loan date</th>
                 <th>Due date</th>
+                <th>Action</th>
             </tr>
             <?php foreach ($loans as $loan): ?>
                 <tr>
@@ -32,6 +41,12 @@ $loans = getActiveLoans($pdo);
                     <td><?= htmlspecialchars($loan['FirstName'] . ' ' . $loan['LastName']) ?></td>
                     <td><?= htmlspecialchars($loan['ReleaseDate']) ?></td>
                     <td><?= htmlspecialchars($loan['ScheduledReturnDate']) ?></td>
+                    <td>
+                        <form method="post" action="return.php">
+                            <input type="hidden" name="loan" value="<?= htmlspecialchars($loan['LoanID']) ?>">
+                            <button type="submit">Return</button>
+                        </form>
+                    </td>
                 </tr>
             <?php endforeach; ?>
         </table>
