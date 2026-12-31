@@ -14,6 +14,7 @@ $loans = getActiveLoans($pdo);
 <body>
     <h1>Active loans</h1>
     <a href="../index.php">Home</a>
+    <a href="create.php">New loan</a>
 
     <?php if (count($loans) === 0): ?>
         <p>No active loans.</p>
