@@ -25,28 +25,38 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = 'Invalid email or password.';
     }
 }
+
+$title = 'Login';
+$page = 'login';
+require __DIR__ . '/../includes/header.php';
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Login - Media Library</title>
-</head>
-<body>
-    <h1>Librarian login</h1>
 
-    <?php if ($error !== ''): ?>
-        <p><?= htmlspecialchars($error) ?></p>
-    <?php endif; ?>
+<main class="login">
+    <div class="art" role="img" aria-label="A reader with an open book on the head"></div>
 
-    <form method="post" action="login.php">
-        <label for="email">Email</label>
-        <input type="email" id="email" name="email" required>
+    <div>
+        <div class="head">
+            <h1>Librarian <strong>login.</strong></h1>
+        </div>
 
-        <label for="password">Password</label>
-        <input type="password" id="password" name="password" required>
+        <?php if ($error !== ''): ?>
+            <p class="error"><?= htmlspecialchars($error) ?></p>
+        <?php endif; ?>
 
-        <button type="submit">Log in</button>
-    </form>
-</body>
-</html>
+        <form class="form" method="post" action="login.php">
+            <p>
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+            </p>
+            <p>
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required>
+            </p>
+            <p>
+                <button type="submit">Log in</button>
+            </p>
+        </form>
+    </div>
+</main>
+
+<?php require __DIR__ . '/../includes/footer.php'; ?>

@@ -253,3 +253,38 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
         border-top: 2px solid var(--ink);
     }
 }
+
+/* Search bar */
+.search {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    padding: 0 22px 26px;
+}
+
+.search input[type=text] {
+    margin: 0;
+}
+
+/* Login */
+.login {
+    background: var(--yellow);
+    flex: 1;
+    display: grid;
+    grid-template-columns: 38% 1fr;
+}
+
+.login .head {
+    padding: 34px 28px 26px;
+}
+
+.login .form {
+    padding: 0 28px 40px;
+}
+
+@media (max-width: 900px) {
+    .login {
+        grid-template-columns: 1fr;
+    }
+}

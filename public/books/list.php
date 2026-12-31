@@ -10,36 +10,36 @@ if ($search !== '') {
 } else {
     $books = getAllBooks($pdo);
 }
+
+$title = 'Catalog';
+$page = 'books';
+require __DIR__ . '/../../includes/header.php';
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Catalog - Media Library</title>
-</head>
-<body>
-    <h1>Catalog</h1>
-    <a href="../index.php">Home</a>
-    <a href="create.php">Add a book</a>
 
-    <?php if (isset($_GET['updated'])): ?>
-        <p style="color: green">Book updated.</p>
-    <?php endif; ?>
+<main class="page">
+    <div class="head">
+        <h1>Catalog. <strong><?= count($books) ?> titles.</strong></h1>
+        <a class="button" href="create.php">Add a book</a>
+    </div>
 
-    <?php if (isset($_GET['deleted'])): ?>
-        <p style="color: green">Book deleted.</p>
-    <?php endif; ?>
-
-    <form method="get" action="list.php">
-        <input type="text" name="search" value="<?= htmlspecialchars($search) ?>" placeholder="Title or author">
+    <form class="search" method="get" action="list.php">
+        <input type="text" name="search" value="<?= htmlspecialchars($search) ?>" placeholder="Title or author" aria-label="Title or author">
         <button type="submit">Search</button>
         <a href="list.php">Reset</a>
     </form>
 
+    <?php if (isset($_GET['updated'])): ?>
+        <p class="success">Book updated.</p>
+    <?php endif; ?>
+
+    <?php if (isset($_GET['deleted'])): ?>
+        <p class="success">Book deleted.</p>
+    <?php endif; ?>
+
     <?php if (count($books) === 0): ?>
-        <p>No books found for "<?= htmlspecialchars($search) ?>".</p>
+        <p class="form">No books found for "<?= htmlspecialchars($search) ?>".</p>
     <?php else: ?>
-        <table border="1">
+        <table>
             <tr>
                 <th>Title</th>
                 <th>Author</th>
@@ -52,9 +52,9 @@ if ($search !== '') {
                 <tr>
                     <td><?= htmlspecialchars($book['Title']) ?></td>
                     <td><?= htmlspecialchars($book['Author']) ?></td>
-                    <td><?= htmlspecialchars($book['ISBN']) ?></td>
-                    <td><?= htmlspecialchars($book['YearOfPublication'] ?? '') ?></td>
-                    <td><?= htmlspecialchars($book['NumberOfCopies']) ?></td>
+                    <td class="date"><?= htmlspecialchars($book['ISBN']) ?></td>
+                    <td class="date"><?= htmlspecialchars($book['YearOfPublication'] ?? '') ?></td>
+                    <td class="date"><?= htmlspecialchars($book['NumberOfCopies']) ?></td>
                     <td>
                         <a href="edit.php?id=<?= htmlspecialchars($book['BookID']) ?>">Edit</a>
                         <a href="delete.php?id=<?= htmlspecialchars($book['BookID']) ?>">Delete</a>
@@ -63,5 +63,6 @@ if ($search !== '') {
             <?php endforeach; ?>
         </table>
     <?php endif; ?>
-</body>
-</html>
+</main>
+
+<?php require __DIR__ . '/../../includes/footer.php'; ?>
