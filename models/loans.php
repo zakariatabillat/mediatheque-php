@@ -12,3 +12,25 @@ function getActiveLoans($pdo)
     $stmt->execute();
     return $stmt->fetchAll();
 }
+
+function countActiveLoans($pdo, $bookId)
+{
+    $sql = "SELECT COUNT(*)
+            FROM Loan
+            WHERE BookID = :bookId AND ActualReturnDate IS NULL";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute(['bookId' => $bookId]);
+    return $stmt->fetchColumn();
+}
+
+function addLoan($pdo, $bookId, $memberId, $librarianId)
+{
+    $sql = "INSERT INTO Loan (BookID, MemberID, LibrarianID, ScheduledReturnDate)
+            VALUES (:bookId, :memberId, :librarianId, DATEADD(day, 14, CAST(GETDATE() AS DATE)))";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute([
+        'bookId' => $bookId,
+        'memberId' => $memberId,
+        'librarianId' => $librarianId
+    ]);
+}
