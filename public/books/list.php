@@ -18,8 +18,7 @@ require __DIR__ . '/../../includes/header.php';
 
 <main class="page">
     <div class="head">
-        <h1>Catalog. <strong><?= count($books) ?> titles.</strong></h1>
-        <a class="button" href="create.php">Add a book</a>
+        <h1>Catalog. <strong><?= count($books) ?> <?= count($books) === 1 ? 'title' : 'titles' ?>.</strong></h1>        <a class="button" href="create.php">Add a book</a>
     </div>
 
     <form class="search" method="get" action="list.php">

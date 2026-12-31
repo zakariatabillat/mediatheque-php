@@ -46,8 +46,7 @@ require __DIR__ . '/../includes/header.php';
         <form class="form" method="post" action="login.php">
             <p>
                 <label for="email">Email</label>
-                <input type="email" id="email" name="email" required>
-            </p>
+                <input type="email" id="email" name="email" value="<?= htmlspecialchars($_POST['email'] ?? '') ?>" required>            </p>
             <p>
                 <label for="password">Password</label>
                 <input type="password" id="password" name="password" required>
