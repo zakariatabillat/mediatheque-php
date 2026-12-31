@@ -288,3 +288,22 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
         grid-template-columns: 1fr;
     }
 }
+
+/* Category checkboxes */
+.checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    margin-bottom: 22px;
+}
+
+.checks label {
+    font-weight: normal;
+}
+
+.checks input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--ink);
+    vertical-align: -3px;
+}

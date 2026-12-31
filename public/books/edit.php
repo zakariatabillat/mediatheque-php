@@ -14,7 +14,7 @@ if (!$book) {
 
 $categories = getAllCategories($pdo);
 
-$title = $book['Title'];
+$bookTitle = $book['Title'];
 $author = $book['Author'];
 $isbn = $book['ISBN'];
 $year = $book['YearOfPublication'] ?? '';
@@ -23,14 +23,14 @@ $selected = getBookCategoryIds($pdo, $bookId);
 $error = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $title = trim($_POST['title'] ?? '');
+    $bookTitle = trim($_POST['title'] ?? '');
     $author = trim($_POST['author'] ?? '');
     $isbn = trim($_POST['isbn'] ?? '');
     $year = trim($_POST['year'] ?? '');
     $copies = trim($_POST['copies'] ?? '');
     $selected = $_POST['categories'] ?? [];
 
-    if ($title === '' || $author === '' || $isbn === '' || $copies === '') {
+    if ($bookTitle === '' || $author === '' || $isbn === '' || $copies === '') {
         $error = 'Title, author, ISBN and copies are required.';
     } elseif (strlen($isbn) !== 13 || !ctype_digit($isbn)) {
         $error = 'ISBN must be 13 digits.';
@@ -45,7 +45,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $year = null;
         }
 
-        updateBook($pdo, $bookId, $title, $author, $isbn, $year, $copies);
+        updateBook($pdo, $bookId, $bookTitle, $author, $isbn, $year, $copies);
         deleteBookCategories($pdo, $bookId);
 
         foreach ($selected as $categoryId) {
@@ -56,25 +56,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 }
+
+$title = 'Edit a book';
+$page = 'books';
+require __DIR__ . '/../../includes/header.php';
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Edit a book - Media Library</title>
-</head>
-<body>
-    <h1>Edit a book</h1>
-    <a href="list.php">Back to catalog</a>
+
+<main class="page">
+    <div class="head">
+        <h1>Edit a book</h1>
+        <a href="list.php">Back to catalog</a>
+    </div>
 
     <?php if ($error !== ''): ?>
-        <p style="color: red"><?= htmlspecialchars($error) ?></p>
+        <p class="error"><?= htmlspecialchars($error) ?></p>
     <?php endif; ?>
 
-    <form method="post" action="edit.php?id=<?= htmlspecialchars($bookId) ?>">
+    <form class="form" method="post" action="edit.php?id=<?= htmlspecialchars($bookId) ?>">
         <p>
             <label for="title">Title</label>
-            <input type="text" id="title" name="title" maxlength="255" value="<?= htmlspecialchars($title) ?>" required>
+            <input type="text" id="title" name="title" maxlength="255" value="<?= htmlspecialchars($bookTitle) ?>" required>
         </p>
         <p>
             <label for="author">Author</label>
@@ -93,18 +94,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <input type="number" id="copies" name="copies" min="1" value="<?= htmlspecialchars($copies) ?>" required>
         </p>
 
-        <p>Categories</p>
-        <?php foreach ($categories as $category): ?>
-            <label>
-                <input type="checkbox" name="categories[]" value="<?= htmlspecialchars($category['CategoryID']) ?>"
-                    <?= in_array($category['CategoryID'], $selected) ? 'checked' : '' ?>>
-                <?= htmlspecialchars($category['Label']) ?>
-            </label>
-        <?php endforeach; ?>
+        <h2>Categories</h2>
+        <div class="checks">
+            <?php foreach ($categories as $category): ?>
+                <label>
+                    <input type="checkbox" name="categories[]" value="<?= htmlspecialchars($category['CategoryID']) ?>"
+                        <?= in_array($category['CategoryID'], $selected) ? 'checked' : '' ?>>
+                    <?= htmlspecialchars($category['Label']) ?>
+                </label>
+            <?php endforeach; ?>
+        </div>
 
-        <p>
-            <button type="submit">Save changes</button>
-        </p>
+        <button type="submit">Save changes</button>
     </form>
-</body>
-</html>
+</main>
+
+<?php require __DIR__ . '/../../includes/footer.php'; ?>

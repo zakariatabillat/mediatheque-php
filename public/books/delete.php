@@ -22,25 +22,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 }
+
+$title = 'Delete a book';
+$page = 'books';
+require __DIR__ . '/../../includes/header.php';
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Delete a book - Media Library</title>
-</head>
-<body>
-    <h1>Delete a book</h1>
+
+<main class="page">
+    <div class="head">
+        <h1>Delete <strong><?= htmlspecialchars($book['Title']) ?>?</strong></h1>
+    </div>
 
     <?php if ($error !== ''): ?>
-        <p style="color: red"><?= htmlspecialchars($error) ?></p>
+        <p class="error"><?= htmlspecialchars($error) ?></p>
     <?php endif; ?>
 
-    <p>Do you want to delete "<?= htmlspecialchars($book['Title']) ?>"?</p>
-
-    <form method="post" action="delete.php?id=<?= htmlspecialchars($book['BookID']) ?>">
+    <form class="form" method="post" action="delete.php?id=<?= htmlspecialchars($book['BookID']) ?>">
+        <p>This removes the book from the catalog. You cannot undo it.</p>
         <button type="submit">Yes, delete</button>
         <a href="list.php">Cancel</a>
     </form>
-</body>
-</html>
+</main>
+
+<?php require __DIR__ . '/../../includes/footer.php'; ?>

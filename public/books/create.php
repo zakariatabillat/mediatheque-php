@@ -6,7 +6,7 @@ require_once __DIR__ . '/../../models/books.php';
 
 $categories = getAllCategories($pdo);
 
-$title = trim($_POST['title'] ?? '');
+$bookTitle = trim($_POST['title'] ?? '');
 $author = trim($_POST['author'] ?? '');
 $isbn = trim($_POST['isbn'] ?? '');
 $year = trim($_POST['year'] ?? '');
@@ -15,7 +15,7 @@ $selected = $_POST['categories'] ?? [];
 $error = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    if ($title === '' || $author === '' || $isbn === '' || $copies === '') {
+    if ($bookTitle === '' || $author === '' || $isbn === '' || $copies === '') {
         $error = 'Title, author, ISBN and copies are required.';
     } elseif (strlen($isbn) !== 13 || !ctype_digit($isbn)) {
         $error = 'ISBN must be 13 digits.';
@@ -30,7 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $year = null;
         }
 
-        $bookId = addBook($pdo, $title, $author, $isbn, $year, $copies);
+        $bookId = addBook($pdo, $bookTitle, $author, $isbn, $year, $copies);
 
         foreach ($selected as $categoryId) {
             addBookCategory($pdo, $bookId, $categoryId);
@@ -40,27 +40,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 }
+
+$title = 'Add a book';
+$page = 'books';
+require __DIR__ . '/../../includes/header.php';
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Add a book - Media Library</title>
-</head>
-<body>
-    <h1>Add a book</h1>
-    <a href="list.php">Back to catalog</a>
+
+<main class="page">
+    <div class="head">
+        <h1>Add a book</h1>
+        <a href="list.php">Back to catalog</a>
+    </div>
 
     <?php if ($error !== ''): ?>
-        <p style="color: red"><?= htmlspecialchars($error) ?></p>
+        <p class="error"><?= htmlspecialchars($error) ?></p>
     <?php elseif (isset($_GET['added'])): ?>
-        <p style="color: green">Book added.</p>
+        <p class="success">Book added.</p>
     <?php endif; ?>
 
-    <form method="post" action="create.php">
+    <form class="form" method="post" action="create.php">
         <p>
             <label for="title">Title</label>
-            <input type="text" id="title" name="title" maxlength="255" value="<?= htmlspecialchars($title) ?>" required>
+            <input type="text" id="title" name="title" maxlength="255" value="<?= htmlspecialchars($bookTitle) ?>" required>
         </p>
         <p>
             <label for="author">Author</label>
@@ -79,18 +80,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <input type="number" id="copies" name="copies" min="1" value="<?= htmlspecialchars($copies) ?>" required>
         </p>
 
-        <p>Categories</p>
-        <?php foreach ($categories as $category): ?>
-            <label>
-                <input type="checkbox" name="categories[]" value="<?= htmlspecialchars($category['CategoryID']) ?>"
-                    <?= in_array($category['CategoryID'], $selected) ? 'checked' : '' ?>>
-                <?= htmlspecialchars($category['Label']) ?>
-            </label>
-        <?php endforeach; ?>
+        <h2>Categories</h2>
+        <div class="checks">
+            <?php foreach ($categories as $category): ?>
+                <label>
+                    <input type="checkbox" name="categories[]" value="<?= htmlspecialchars($category['CategoryID']) ?>"
+                        <?= in_array($category['CategoryID'], $selected) ? 'checked' : '' ?>>
+                    <?= htmlspecialchars($category['Label']) ?>
+                </label>
+            <?php endforeach; ?>
+        </div>
 
-        <p>
-            <button type="submit">Add book</button>
-        </p>
+        <button type="submit">Add book</button>
     </form>
-</body>
-</html>
+</main>
+
+<?php require __DIR__ . '/../../includes/footer.php'; ?>
